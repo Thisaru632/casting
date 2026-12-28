@@ -145,7 +145,10 @@ describe('Cast Hub Full-Stack REST API', () => {
         .put('/api/profiles/me/avatar')
         .attach('image', TINY_PNG, { filename: 'avatar.png', contentType: 'image/png' })
         .expect(200);
-      assert.ok(avatarRes.body.data.url);
+      assert.ok(avatarRes.body.data.url.startsWith('/api/media/'));
+
+      const mediaFetch = await request(app).get(avatarRes.body.data.url).expect(200);
+      assert.equal(mediaFetch.headers['content-type'], 'image/png');
 
       // Portfolio upload allowed for actor
       const portRes = await actorAgent

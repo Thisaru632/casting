@@ -12,6 +12,7 @@ import searchRoutes from './searchRoutes.js';
 import castingRoutes from './castingRoutes.js';
 import applicationRoutes from './applicationRoutes.js';
 import notificationRoutes from './notificationRoutes.js';
+import mediaRoutes from './mediaRoutes.js';
 
 const router = Router();
 
@@ -39,5 +40,6 @@ router.use('/casting', castingRoutes);
 router.use('/applications', applicationRoutes);
 router.use('/notifications', notificationRoutes);
 router.use('/search', searchRoutes);
+router.use('/media', mediaRoutes);
 
 export default router;
