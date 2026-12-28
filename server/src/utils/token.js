@@ -16,7 +16,7 @@ export const verifyAuthToken = (token) => {
 export const getCookieOptions = () => ({
   httpOnly: true,
   secure: env.isProduction,
-  sameSite: env.isProduction ? 'none' : 'lax',
+  sameSite: 'lax',
   maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
   path: '/',
 });
@@ -31,7 +31,7 @@ export const clearAuthCookie = (res) => {
   res.clearCookie(AUTH_COOKIE_NAME, {
     httpOnly: true,
     secure: env.isProduction,
-    sameSite: env.isProduction ? 'none' : 'lax',
+    sameSite: 'lax',
     path: '/',
   });
 };

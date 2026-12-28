@@ -163,7 +163,18 @@ cd ../server
 NODE_ENV=production npm start
 ```
 
-> **Production Security Note:** Set `NODE_ENV=production`, a strong `JWT_SECRET`, your production `CLIENT_URL` (HTTPS), your MongoDB Atlas `MONGODB_URI`, and valid `CLOUDINARY_*` credentials. HTTP-only cookies automatically switch to `secure: true` and `sameSite: 'none'` in production.
+> **Production Security Note:** Set `NODE_ENV=production`, a strong `JWT_SECRET`, your production `CLIENT_URL` (HTTPS), your MongoDB Atlas `MONGODB_URI`, and valid `CLOUDINARY_*` credentials. HTTP-only cookies automatically switch to `secure: true` in production.
+
+### Deploy on Vercel (Multi-Service Project)
+
+This repository includes a root `vercel.json` configured with **Vercel Services** (`client` Vite frontend + `server` Express backend on one domain):
+1. Import the repository on Vercel.
+2. Add environment variables in **Project Settings → Environment Variables**:
+   - `MONGODB_URI`
+   - `JWT_SECRET`
+   - `CLIENT_URL` (your Vercel domain, e.g., `https://your-app.vercel.app`)
+   - `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`
+3. Deploy — `/api/*` routes to `server` and all other routes serve `client`.
 
 ---
 
